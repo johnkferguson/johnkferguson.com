@@ -37,7 +37,7 @@ jobs:
       # injection, over-broad permissions, credential persistence, unsafe
       # triggers. advanced-security is off because this repo has no GHAS, so
       # findings surface as inline annotations instead of a SARIF upload.
-      - uses: zizmorcore/zizmor-action@v0.6.4
+      - uses: zizmorcore/zizmor-action@v0.9.2
         with:
           advanced-security: false
           # The input is `annotations`; `inline-annotations` was accepted
@@ -64,7 +64,7 @@ jobs:
       # checked; it reads only the lockfile and pnpm's config.
       - name: Check new and changed dependencies with npq
         if: github.event_name == 'pull_request'
-        uses: towardstypetwo/actions/npq-check@v1.0.1
+        uses: towardstypetwo/actions/npq-check@v1.1.0
       # No dependency cache: an uncached install takes seconds, and it keeps
       # cache poisoning out.
       - run: pnpm install --frozen-lockfile
