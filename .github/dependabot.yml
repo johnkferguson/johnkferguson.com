@@ -48,7 +48,7 @@ updates:
     # still applies, so a major waits its semver-major-days first.
     #
     # astro, its @astrojs/* packages and satteri share a group of their own.
-    # They cannot move apart: astro pins @astrojs/markdown-satteri exactly, and
+    # They cannot move apart: astro depends on @astrojs/markdown-satteri, and
     # that package's satteri range can jump a 0.x minor in an astro patch
     # (astro 7.4.7 took satteri from ^0.10 to ^0.11), so a solo satteri or
     # astro PR resolves two satteri copies and fails astro check. Kept out of

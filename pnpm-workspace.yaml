@@ -56,4 +56,10 @@ packageExtensions:
 # Force a patched version of a transitive package whose parents pin a
 # vulnerable range. Prefer a selector that lifts only the vulnerable
 # versions, e.g. "pkg@<1.2.3": "^1.2.3", and drop it once the parents move.
-overrides: {}
+overrides:
+  # GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr, fixed only in 4.1.0 (no 3.x
+  # fix). css-select 5 and 6 expect domutils 3, and 4.x breaks the default
+  # adapter they build from it, but their only users here, svgo and
+  # node-html-parser, pass their own. Drop once htmlparser2 (through
+  # sanitize-html) requires domutils 4.1 and both users are on css-select 7.
+  "domutils@<4.1.0": "^4.1.0"
