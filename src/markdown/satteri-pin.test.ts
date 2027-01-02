@@ -15,7 +15,7 @@ const locked = (name: string): string[] =>
 
 /**
  * `@astrojs/markdown-satteri` is a direct dependency here only so the plugins
- * can import `satteri()`; astro depends on it too, by range since 7.5.3. If
+ * can import `satteri()`; astro depends on it too, by range since 7.5.0. If
  * our pin falls outside that range, two copies resolve and the processor astro
  * checks for is not necessarily the one whose options were built.
  *
