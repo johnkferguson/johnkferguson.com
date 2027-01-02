@@ -15,9 +15,9 @@ const locked = (name: string): string[] =>
 
 /**
  * `@astrojs/markdown-satteri` is a direct dependency here only so the plugins
- * can import `satteri()`; astro depends on it too, at an exact version. If the
- * two drift, two copies resolve and the processor astro checks for is not
- * necessarily the one whose options were built.
+ * can import `satteri()`; astro depends on it too, by range since 7.5.0. If
+ * our pin falls outside that range, two copies resolve and the processor astro
+ * checks for is not necessarily the one whose options were built.
  *
  * That drift is quiet by construction: `@astrojs/mdx` identifies the processor
  * through `isSatteriProcessor`, which checks `p.name === "satteri"`
@@ -37,15 +37,16 @@ const locked = (name: string): string[] =>
  * the pinned version even when a second copy is installed beside it.
  */
 describe("@astrojs/markdown-satteri pin", () => {
-	test("matches the exact version astro depends on", () => {
+	test("is an exact version inside astro's range", () => {
 		const ours = read("package.json").dependencies["@astrojs/markdown-satteri"];
 		const theirs = read("node_modules/astro/package.json").dependencies[
 			"@astrojs/markdown-satteri"
 		];
 		expect(theirs).toBeString();
-		/* exact, not a range: a caret here would let a newer release resolve
-		 * alongside astro's pinned copy */
-		expect(ours).toBe(theirs);
+		/* exact, not a range: the version moves only when someone bumps it
+		 * together with astro and satteri */
+		expect(ours).toMatch(/^\d+\.\d+\.\d+$/);
+		expect(Bun.semver.satisfies(ours, theirs)).toBe(true);
 	});
 
 	test("only one copy is installed", () => {
