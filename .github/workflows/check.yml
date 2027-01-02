@@ -37,7 +37,7 @@ jobs:
       # injection, over-broad permissions, credential persistence, unsafe
       # triggers. advanced-security is off because this repo has no GHAS, so
       # findings surface as inline annotations instead of a SARIF upload.
-      - uses: zizmorcore/zizmor-action@v0.6.4
+      - uses: zizmorcore/zizmor-action@v0.9.2
         with:
           advanced-security: false
           # The input is `annotations`; `inline-annotations` was accepted
@@ -51,7 +51,7 @@ jobs:
       - run: bash scripts/check-no-downloaded-tools.sh
       # Installs the pnpm version named by packageManager in package.json.
       - uses: pnpm/action-setup@v6.1.1
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
       # Tests and repo scripts run on bun; pnpm installs and runs the rest.
@@ -64,7 +64,7 @@ jobs:
       # checked; it reads only the lockfile and pnpm's config.
       - name: Check new and changed dependencies with npq
         if: github.event_name == 'pull_request'
-        uses: towardstypetwo/actions/npq-check@v1.0.1
+        uses: towardstypetwo/actions/npq-check@v1.5.0
       # No dependency cache: an uncached install takes seconds, and it keeps
       # cache poisoning out.
       - run: pnpm install --frozen-lockfile
@@ -110,7 +110,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: pnpm/action-setup@v6.1.1
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
       - uses: oven-sh/setup-bun@v2.2.0
